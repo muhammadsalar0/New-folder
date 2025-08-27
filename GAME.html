@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Highway Rush — Top‑Down Driving Game</title>
+<style>
+:root{
+--bg:#0c0f14; --road:#2a2f3a; --lane:#cfd8dc; --hud:#ffffffdd; --accent:#27c3ff; --accent2:#ff3571;
+}
+html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;}
+#wrap{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;}
+header,footer{padding:8px 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg, #0e1219, #0b0e14);box-shadow:0 2px 10px #0006;z-index:2}
+header h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.3px}
+header .badge{padding:2px 8px;border:1px solid #ffffff22;border-radius:999px;font-size:12px;opacity:.8}
+#game{position:relative;display:grid;place-items:center}
+canvas{max-width:100vw;max-height:100vh;box-shadow:0 10px 40px #0008;border-radius:18px;border:1px solid #ffffff18}
+.hud{position:absolute;inset:12px auto auto 12px;display:flex;gap:10px;flex-direction:column;z-index:3}
+.pill{backdrop-filter:blur(6px);background:#0b1220aa;border:1px solid #ffffff22;border-radius:12px;padding:8px 10px;font-weight:600;}
+.right{left:auto;right:12px}
+.centered{position:absolute;inset:0;display:grid;place-items:center;z-index:4}
+.card{width:min(560px,92vw);background:#0b1220e6;border:1px solid #ffffff24;border-radius:16px;padding:18px 20px;box-shadow:0 20px 60px #000a}
+.title{font-size:28px;margin:0 0 4px 0;letter-spacing:.3px}
+.subtitle{opacity:.85;margin:0 0 12px 0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+button{cursor:pointer;appearance:none;border:1px solid #ffffff24;background:linear-gradient(180deg,#1b2333,#131a28);color:#fff;padding:10px 14px;border-radius:12px;font-weight:700;letter-spacing:.3px;box-shadow:0 6px 20px #0006}
+button.primary{background:linear-gradient(180deg,#12a8ff,#1782ff);border-color:#0aa3ff}
+button.danger{background:linear-gradient(180deg,#ff4a7a,#ff265a);border-color:#ff4a7a}
+.keys{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin-top:6px}
+kbd{border:1px solid #ffffff38;padding:6px 10px;border-radius:8px;background:#0e1526;color:#fff;font-weight:700}
+.mobile{position:absolute;inset:auto 0 8px 0;display:flex;justify-content:center;gap:12px;z-index:5}
+.pad{width:86px;height:86px;border-radius:20px;border:1px solid #ffffff2a;background:#0b1220c5;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:none}
+.pad:active{transform:translateY(1px)}
+.hidden{display:none}
+.toast{position:absolute;inset:auto 50% 12px auto;transform:translateX(-50%);background:#0b1220ee;border:1px solid #ffffff22;border-radius:999px;padding:6px 12px;font-weight:700;z-index:7}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header>
+<h1>🚗 Highway Rush</h1>
+<span class="badge">HTML5 Canvas • No assets</span>
+</header>
+<div id="game">
+<canvas id="c" width="480" height="800" aria-label="Highway Rush Game Canvas"></canvas>
+
+
+<div class="hud">
+<div class="pill" id="score">Score: 0</div>
+<div class="pill" id="speed">Speed: 0 km/h</div>
+<div class="pill" id="coins">Coins: 0</div>
+</div>
+<div class="hud right">
+<div class="pill" id="status">Ready</div>
+<div class="pill" id="mute">🔊</div>
+</div>
+
+
+<div class="centered" id="menu">
+<div class="card">
+<h2 class="title">Highway Rush</h2>
+<p class="subtitle">Top‑down endless driving. Dodge traffic, collect coins, survive.</p>
+<div class="btnrow">
+<button class="primary" id="playBtn">▶ Start</button>
+<button id="howBtn">ℹ️ How to Play</button>
+</div>
+<div id="how" class="hidden">
+<div class="keys">
+<kbd>←</kbd><kbd>→</kbd><span style="grid-column:span 2">Steer</span>
+<kbd>↑</kbd><span style="grid-column:span 3">Accelerate</span>
+<kbd>↓</kbd><span style="grid-column:span 3">Brake/Reverse</span>
+<kbd>Space</kbd><span style="grid-column:span 3">Pause/Resume</span>
+<kbd>M</kbd><span style="grid-column:span 3">Mute/Unmute</span>
+</div>
+<p style="margin-top:10px;opacity:.85">Mobile: use on‑screen pedals and tap left/right half to steer.</p>
+</html>
